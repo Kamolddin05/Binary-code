@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Suniy Yoldosh — Harbiy Aloqa Simulyatsiyasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Suniy Yoldosh — Harbiy Aloqa (Simulyatsiya)</h1>
+    <p>Bir sahifada: Harbiy Baza → Suniy Yoldosh → Harbiy Front</p>
+  </header>
+
+  <main>
+    <section class="panel" id="base-panel">
+      <h2>Harbiy Baza</h2>
+      <label>Kalit (Key): <input id="base-key" type="text" value="secret" /></label>
+      <textarea id="base-message" placeholder="Xabarni shu yerga yozing..."></textarea>
+      <div class="row">
+        <button id="send-to-sat">Send → Satellite</button>
+      </div>
+    </section>
+
+    <section class="panel" id="sat-panel">
+      <h2>Suniy Yoldosh (Satelit)</h2>
+      <label>Satelitdagi shifrlangan xabar:</label>
+      <textarea id="sat-encrypted" readonly placeholder="Satelitda shifrlangan xabar ko‘rinadi..."></textarea>
+      <div class="row">
+        <button id="forward-to-front" disabled>Forward → Front</button>
+      </div>
+    </section>
+
+    <section class="panel" id="front-panel">
+      <h2>Harbiy Front</h2>
+      <label>Kalit (Key): <input id="front-key" type="text" value="secret" /></label>
+      <label>Qabul qilingan shifrlangan xabar:</label>
+      <textarea id="front-encrypted" readonly placeholder="Bu yerga satelitdan kelgan shifrlangan xabar tushadi..."></textarea>
+      <div class="row">
+        <button id="decrypt-btn" disabled>Decrypt</button>
+      </div>
+      <label>Yechilgan xabar (plaintext):</label>
+      <textarea id="front-plaintext" readonly placeholder="Yechilgan xabar shu yerda ko‘rinadi..."></textarea>
+    </section>
+  </main>
+
+  <footer>
+    <small>Simulyatsiya: matn → XOR asosida shifrlash → 8-bit binar ko‘rinishda uzatish.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
